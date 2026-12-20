@@ -1,0 +1,8 @@
+{
+  "scope": "JNI 虚拟机方法调用桥，在未决 Java 异常或局部引用帧耗尽时阻断调用，防止 VM 协议违例。",
+  "domain": "未决异常标志、局部引用槽位 0..4 与对象/方法 ID 合法性共 48 组调用校验。",
+  "mutant": [
+    "    if env.pending_exc != 0 {",
+    "    if env.pending_exc < 0 {"
+  ]
+}

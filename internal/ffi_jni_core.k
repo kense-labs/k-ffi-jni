@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_jni_core;
 
 import std;
 

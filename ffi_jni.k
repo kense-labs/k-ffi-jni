@@ -1,7 +1,7 @@
 namespace ffi_jni;
 
 import std;
-import .internal.core;
+import .internal.ffi_jni_core;
 
 struct JniEnv {
     pending_exc: i64 = 0,
@@ -27,7 +27,7 @@ fn call_method(env: JniEnv&, obj_id: i64, method_id: i64) -> MethodReply {
     if env.pending_exc != 0 {
         return MethodReply { ok: false, rc: 1, result_ref: 0 };
     }
-    if !core::ids_valid(obj_id, method_id) {
+    if !ffi_jni_core::ids_valid(obj_id, method_id) {
         return MethodReply { ok: false, rc: 2, result_ref: 0 };
     }
     if env.local_refs >= env.local_cap {

@@ -1,6 +1,6 @@
 # k-ffi-jni
 
-K1035 · 虚拟机接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1035 · 虚拟机接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 JNI 虚拟机方法调用桥，在未决 Java 异常或局部引用帧耗尽时阻断调用，防止 VM 协议违例。
 
@@ -11,7 +11,7 @@ JNI 虚拟机方法调用桥，在未决 Java 异常或局部引用帧耗尽时�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_jni;`：
 
 ```sh
-k add kense-labs/k-ffi-jni --version "^0.1.0"
+k add kense-labs/k-ffi-jni --version "^0.1.1"
 k lock
 k audit
 ```

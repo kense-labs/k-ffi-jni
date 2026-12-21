@@ -16,14 +16,14 @@ struct MethodReply {
     result_ref: i64  = 0,
 }
 
-fn jni_diagnostic(rc: i64) -> const u8[:] {
+inline fn jni_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "pending Java exception must be cleared before JNI call"; }
     if rc == 2 { return "null JNI object or invalid method id"; }
     return "JNI local reference frame exhausted";
 }
 
-fn call_method(env: JniEnv&, obj_id: i64, method_id: i64) -> MethodReply {
+inline fn call_method(env: JniEnv&, obj_id: i64, method_id: i64) -> MethodReply {
     if env.pending_exc != 0 {
         return MethodReply { ok: false, rc: 1, result_ref: 0 };
     }
